@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif">
+  <title>Watch the NavCore demo video</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F1B2D"/>
+      <stop offset="1" stop-color="#0B2530"/>
+    </linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0 H0 V20" fill="none" stroke="#2EE59D" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="cone" cx="0" cy="0.5" r="1">
+      <stop offset="0" stop-color="#2EE59D" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#2EE59D" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="mapclip"><rect x="492" y="24" width="364" height="252" rx="14"/></clipPath>
+  </defs>
+
+  <rect width="880" height="300" rx="18" fill="url(#bg)"/>
+
+  <!-- left: identity -->
+  <g transform="translate(48 50)">
+    <g transform="scale(0.3)">
+      <rect width="160" height="160" rx="36" fill="#16283F"/>
+      <rect x="68" y="88" width="24" height="24" rx="4" fill="#FF5C7A"/>
+      <path d="M30 100 H48 C60 100 58 58 80 58 C102 58 100 100 112 100 H130" fill="none" stroke="#2EE59D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="30" cy="100" r="10" fill="#16283F" stroke="#FFFFFF" stroke-width="5"/>
+      <circle cx="130" cy="100" r="13" fill="#2EE59D"/>
+      <circle cx="130" cy="100" r="5" fill="#16283F"/>
+    </g>
+    <text x="62" y="34" font-size="30" fill="#ffffff" letter-spacing="-0.5"><tspan font-weight="300">Nav</tspan><tspan font-weight="700" fill="#2EE59D">Core</tspan></text>
+  </g>
+  <text x="48" y="128" font-size="11" font-weight="600" fill="#2EE59D" letter-spacing="2">AUTONOMOUS ESP32 ROBOT</text>
+  <text x="48" y="166" font-size="32" font-weight="700" fill="#ffffff" letter-spacing="-0.5">From A to B,</text>
+  <text x="48" y="202" font-size="32" font-weight="700" fill="#ffffff" letter-spacing="-0.5">around any obstacle.</text>
+  <text x="48" y="230" font-size="14" fill="#93A8BC">Odometry, laser sensors and a live web app</text>
+  <g font-size="12" font-weight="600" fill="#CFF7E6" font-family="Consolas, Menlo, monospace">
+    <rect x="48"  y="246" width="58" height="24" rx="6" fill="#16283F" stroke="#2EE59D" stroke-opacity="0.25"/><text x="77"  y="262" text-anchor="middle">ESP32</text>
+    <rect x="112" y="246" width="78" height="24" rx="6" fill="#16283F" stroke="#2EE59D" stroke-opacity="0.25"/><text x="151" y="262" text-anchor="middle">VL53L0X</text>
+    <rect x="196" y="246" width="78" height="24" rx="6" fill="#16283F" stroke="#2EE59D" stroke-opacity="0.25"/><text x="235" y="262" text-anchor="middle">MPU6050</text>
+    <rect x="280" y="246" width="96" height="24" rx="6" fill="#16283F" stroke="#2EE59D" stroke-opacity="0.25"/><text x="328" y="262" text-anchor="middle">Arduino C++</text>
+    <rect x="382" y="246" width="72" height="24" rx="6" fill="#16283F" stroke="#2EE59D" stroke-opacity="0.25"/><text x="418" y="262" text-anchor="middle">Wi-Fi</text>
+  </g>
+
+  <!-- right: live map -->
+  <rect x="492" y="24" width="364" height="252" rx="14" fill="#0A1622" stroke="#2EE59D" stroke-opacity="0.18"/>
+  <g clip-path="url(#mapclip)">
+    <rect x="492" y="24" width="364" height="252" fill="url(#grid)"/>
+    <!-- planned route -->
+    <line x1="532" y1="196" x2="820" y2="196" stroke="#5C98FF" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="6 6"/>
+    <!-- obstacle -->
+    <rect x="660" y="180" width="32" height="32" rx="4" fill="#FF5C7A" fill-opacity="0.2" stroke="#FF5C7A" stroke-width="2"/>
+    <!-- driven trail around obstacle -->
+    <path d="M532 196 H606 C628 196 632 150 660 150 H692 C720 150 724 196 746 196 H756" fill="none" stroke="#2EE59D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M774 196 H818" fill="none" stroke="#2EE59D" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"/>
+    <!-- robot heading to B with sensor cones -->
+    <g transform="translate(762 196)">
+      <path d="M10 0 L50 -13 L50 13 Z" fill="url(#cone)"/>
+      <path d="M-2 -9 L-12 -40 L8 -40 Z" fill="#2EE59D" fill-opacity="0.18"/>
+      <path d="M-2 9 L-12 40 L8 40 Z" fill="#2EE59D" fill-opacity="0.18"/>
+      <rect x="-12" y="-9" width="22" height="18" rx="4" fill="#E6EDF2"/>
+      <rect x="-9" y="-12" width="10" height="4" rx="1.5" fill="#9FB2BE"/>
+      <rect x="-9" y="8" width="10" height="4" rx="1.5" fill="#9FB2BE"/>
+      <circle cx="5" cy="0" r="2.5" fill="#12B886"/>
+    </g>
+    <!-- A and B -->
+    <circle cx="532" cy="196" r="8" fill="#0A1622" stroke="#ffffff" stroke-width="3"/>
+    <text x="532" y="226" font-size="12" font-weight="700" fill="#93A8BC" text-anchor="middle">A</text>
+    <circle cx="830" cy="196" r="9" fill="#2EE59D"/><circle cx="830" cy="196" r="3.5" fill="#0A1622"/>
+    <text x="830" y="226" font-size="12" font-weight="700" fill="#93A8BC" text-anchor="middle">B</text>
+    <!-- telemetry chip -->
+    <g font-family="Consolas, Menlo, monospace" font-size="11" fill="#93A8BC">
+      <circle cx="514" cy="46" r="4" fill="#FF5C7A"/>
+      <text x="524" y="50" fill="#ffffff" font-weight="600">DEMO</text>
+      <text x="836" y="50" text-anchor="end">x 231 cm · y 0.6 cm</text>
+    </g>
+  </g>
+  <!-- play button -->
+  <g transform="translate(676 94)">
+    <circle r="40" fill="#12B886"/>
+    <circle r="40" fill="none" stroke="#2EE59D" stroke-opacity="0.35" stroke-width="9"/>
+    <path d="M-11 -19 L-11 19 L21 0 Z" fill="#ffffff"/>
+  </g>
+  <text x="676" y="256" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Watch the demo <tspan font-weight="400" fill="#93A8BC" font-size="13">· 7 min · plays in browser</tspan></text>
+</svg>

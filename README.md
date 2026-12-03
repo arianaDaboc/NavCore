@@ -2,11 +2,21 @@
 
 NavCore is a two-wheeled autonomous robot built on an ESP32. It drives a straight route from point A to point B with no line on the floor, no camera and no external positioning. It estimates its own position from wheel encoders and a gyroscope, detects obstacles with three laser time-of-flight sensors, measures each obstacle while driving around it and returns to the route. The robot serves its own web application over Wi-Fi, so a phone or laptop shows the live map, the path driven, the sensor readings and every decision the robot takes.
 
+[![Watch the NavCore demo](docs/demo-preview.svg)](https://arianadaboc.github.io/NavCore/demo.html)
+
+<p align="center">
+  <a href="https://arianadaboc.github.io/NavCore/demo.html"><b>Watch the demo</b></a> (7 min, plays in the browser)
+  &nbsp;·&nbsp;
+  <a href="docs/NavCore_Technical_Documentation.pdf"><b>Technical documentation</b></a>
+  &nbsp;·&nbsp;
+  <a href="latest-version/app/navcore_app.html"><b>Web application</b></a>
+</p>
+
+---
+
 ## Video demonstration
 
-[Watch the NavCore demonstration](https://arianadaboc.github.io/NavCore/demo.html)
-
-The video covers four scenarios: one box on the route, two boxes in a row, a box placed while the robot is turning, and a custom route with a box placed near the destination.
+The [demo video](https://arianadaboc.github.io/NavCore/demo.html) covers four scenarios: one box on the route, two boxes in a row, a box placed while the robot is turning, and a custom route with a box placed near the destination.
 
 ## Project files
 
